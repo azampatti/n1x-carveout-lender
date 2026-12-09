@@ -1,0 +1,16 @@
+n1x-carveout-lender
+Copyright 2026 azampatti. Licensed MIT OR Apache-2.0.
+
+The approach is spark-attic's (https://github.com/bertholomus/spark-attic): this project adapts it to
+NVIDIA N1X laptops.
+
+attic-src/ holds files from spark-attic v0.1.9 (https://github.com/bertholomus/spark-attic),
+Copyright 2026 bertholomus, licensed MIT OR Apache-2.0: proto.c, proto.h, shim.h, attic.h and
+carveout_kind.h unchanged, and rmshim.c with the change in patches/spark-attic-rmshim-write-combine.patch.
+
+The shim is compiled against NVIDIA's open-gpu-kernel-modules headers (MIT), fetched at build time and not
+distributed here.
+
+patches/tensorfold-qwen4-fork-flashnext-carveout.patch is TensorFold pull request 2763
+(https://github.com/ashhart/TensorFold/pull/2763, Apache-2.0) ported onto the TensorFold tree vendored in
+https://github.com/MiaAI-Lab/Qwen4-35B-FP8-DGX-Spark at cc1e58a0 (Apache-2.0).

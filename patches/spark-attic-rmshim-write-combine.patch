@@ -1,0 +1,21 @@
+--- a/src/rmshim.c
++++ b/src/rmshim.c
+@@ -55,6 +55,9 @@
+ 
+ /* RM_PAGE_SHIFT (src/nvidia/inc/kernel/gpu/mem_mgr/rm_page_size.h): a memory list's page numbers are in these units
+  * (mem_list.c shifts each one left by it). */
++#ifndef ATTIC_COHERENCY
++#define ATTIC_COHERENCY NVOS32_ATTR_COHERENCY_UNCACHED
++#endif
+ #define ATTIC_RM_PAGE_SHIFT 12
+ #define ATTIC_ALIGN (2ull << 20)
+ #define ATTIC_MAX_CARDS 32
+@@ -313,7 +316,7 @@
+     p.type = NVOS32_TYPE_IMAGE;
+     p.flags = NVOS32_ALLOC_FLAGS_ALIGNMENT_FORCE;
+     p.attr = DRF_DEF(OS32, _ATTR, _LOCATION, _PCI) | DRF_DEF(OS32, _ATTR, _PHYSICALITY, _CONTIGUOUS) |
+-             DRF_DEF(OS32, _ATTR, _COHERENCY, _UNCACHED) | page_attr;
++             DRF_NUM(OS32, _ATTR, _COHERENCY, ATTIC_COHERENCY) | page_attr; /* n1x: the CPU cache mode RM scrubs the block through */
+     /* ISO: the display's kind of memory, which RM takes from the scanout carveout. GPU_CACHEABLE must be asked for:
+      * RM turns DEFAULT into NO for system memory (mem.c), and a KV pool wants the GPU's L2. */
+     p.attr2 = DRF_DEF(OS32, _ATTR2, _ISO, _YES) | DRF_DEF(OS32, _ATTR2, _GPU_CACHEABLE, _YES) | page_attr2;

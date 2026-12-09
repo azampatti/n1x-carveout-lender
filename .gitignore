@@ -1,0 +1,9 @@
+cache/
+n1x-lender
+heap-free
+*.so
+*.so.new
+tools/lend_bench
+tools/heap_probe
+tools/carve_probe
+tools/*.ptx

@@ -1,0 +1,19 @@
+[Unit]
+Description=Lend the N1x display memory reservation to CUDA programs (KV cache for local models)
+Documentation=file:%h/.local/lib/n1x-lender/n1x-lender.c
+
+[Service]
+Environment=N1X_LENDER_MAX_MIB=3072
+RuntimeDirectory=n1x-lender
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+ExecStartPre=%h/.local/lib/n1x-lender/start-pre.sh
+ExecStart=%h/.local/lib/n1x-lender/n1x-lender --socket %t/n1x-lender/lender.sock --key-file %t/n1x-lender/key --shim %h/.local/lib/n1x-lender/rmshim-n1x.so --max-mib ${N1X_LENDER_MAX_MIB}
+ExecStartPost=%h/.local/lib/n1x-lender/start-post.sh
+ExecStopPost=/bin/sh -c 'echo TF_CUDA_CARVEOUT=0 > "$XDG_RUNTIME_DIR/n1x-lender/carveout.env"'
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target
